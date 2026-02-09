@@ -45,7 +45,7 @@ end
 local found_constraints = {}
 
 for name, recipes in pairs(data.raw["recipe"]) do
-    for _, ingredient in ipairs(recipes.ingredients) do
+    for _, ingredient in ipairs(recipes.ingredients or {}) do
         if ingredient.type == "fluid"
             and (ingredient.temperature or ingredient.minimum_temperature or ingredient.maximum_temperature) then
             ---@type TempConstraint
